@@ -6,34 +6,211 @@
   <title>Thank You Santiago</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
+      background: #0f0c29;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      overflow: hidden;
+      position: relative;
     }
+
+    /* Animated background orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.5;
+      animation: float 12s ease-in-out infinite;
+    }
+    .orb-1 {
+      width: 400px; height: 400px;
+      background: #667eea;
+      top: -100px; left: -100px;
+      animation-delay: 0s;
+    }
+    .orb-2 {
+      width: 350px; height: 350px;
+      background: #764ba2;
+      bottom: -120px; right: -80px;
+      animation-delay: -4s;
+    }
+    .orb-3 {
+      width: 250px; height: 250px;
+      background: #f093fb;
+      top: 50%; left: 60%;
+      animation-delay: -8s;
+    }
+    .orb-4 {
+      width: 200px; height: 200px;
+      background: #4facfe;
+      bottom: 30%; left: -60px;
+      animation-delay: -2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(40px, -30px) scale(1.1); }
+      50% { transform: translate(-20px, 20px) scale(0.95); }
+      75% { transform: translate(-30px, -15px) scale(1.05); }
+    }
+
+    /* Floating particles */
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      width: 4px; height: 4px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 50%;
+      animation: rise 8s linear infinite;
+    }
+    .particle:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 7s; }
+    .particle:nth-child(2) { left: 25%; animation-delay: 2s; animation-duration: 9s; width: 3px; height: 3px; }
+    .particle:nth-child(3) { left: 40%; animation-delay: 4s; animation-duration: 8s; }
+    .particle:nth-child(4) { left: 55%; animation-delay: 1s; animation-duration: 10s; width: 2px; height: 2px; }
+    .particle:nth-child(5) { left: 70%; animation-delay: 3s; animation-duration: 6s; }
+    .particle:nth-child(6) { left: 85%; animation-delay: 5s; animation-duration: 11s; width: 3px; height: 3px; }
+    .particle:nth-child(7) { left: 15%; animation-delay: 6s; animation-duration: 7.5s; }
+    .particle:nth-child(8) { left: 50%; animation-delay: 7s; animation-duration: 8.5s; width: 2px; height: 2px; }
+    .particle:nth-child(9) { left: 75%; animation-delay: 0.5s; animation-duration: 9.5s; }
+    .particle:nth-child(10) { left: 35%; animation-delay: 2.5s; animation-duration: 6.5s; }
+
+    @keyframes rise {
+      0% { transform: translateY(110vh) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Card */
     .card {
-      background: rgba(255,255,255,0.1);
-      backdrop-filter: blur(10px);
-      border-radius: 20px;
-      padding: 60px 40px;
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px;
+      padding: 70px 50px;
       text-align: center;
-      max-width: 500px;
+      max-width: 520px;
       width: 90%;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+      animation: cardIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    h1 { font-size: 2.2rem; margin-bottom: 16px; font-weight: 700; }
-    p { font-size: 1.2rem; opacity: 0.9; line-height: 1.6; }
-    .wave { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+
+    @keyframes cardIn {
+      0% { transform: translateY(30px) scale(0.95); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      margin-bottom: 28px;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      animation: iconPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes iconPulse {
+      0%, 100% { box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4); }
+      50% { box-shadow: 0 10px 50px rgba(102, 126, 234, 0.7); }
+    }
+
+    .icon svg {
+      width: 36px; height: 36px;
+      fill: none; stroke: #fff; stroke-width: 2;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+      animation: fadeUp 0.8s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    p {
+      font-size: 1.25rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.7;
+      animation: fadeUp 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .accent {
+      color: #c4b5fd;
+    }
+
+    .divider {
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 2px;
+      margin: 20px auto;
+      animation: fadeUp 0.8s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes fadeUp {
+      0% { transform: translateY(15px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px; height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      animation: sparkle 2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .sparkle:nth-child(1) { top: 15%; right: 20%; animation-delay: 0s; }
+    .sparkle:nth-child(2) { top: 70%; left: 15%; animation-delay: 0.7s; }
+    .sparkle:nth-child(3) { bottom: 20%; right: 25%; animation-delay: 1.4s; }
+
+    @keyframes sparkle {
+      0%, 100% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1); opacity: 1; }
+    }
   </style>
 </head>
 <body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+
+  <div class="particles">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
   <div class="card">
-    <span class="wave">👋</span>
-    <h1>Hi Santiago,</h1>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>
+    </div>
+    <h1>Hi <span class="accent">Santiago</span>,</h1>
+    <div class="divider"></div>
     <p>Thank you for the presentation!</p>
   </div>
 </body>
